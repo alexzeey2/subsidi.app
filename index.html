@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subsidi — Pay Less for Data</title>
+<style>
+:root{
+  --p:#6C2BD9;--pl:#8B4FE8;--pd:#3D1280;
+  --pg:rgba(108,43,217,.35);--ps:rgba(108,43,217,.12);
+  --d:#08080E;--d2:#0F0F1A;--d3:#161622;--d4:#1E1E2E;--d5:#26263A;
+  --w:#fff;--w7:rgba(255,255,255,.7);--w4:rgba(255,255,255,.4);--w1:rgba(255,255,255,.08);
+  --g:#00C896;--go:#F5A623;
+  --b:rgba(255,255,255,.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--d);color:var(--w);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,14,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);}
+.logo{font-family:'Georgia',serif;font-style:italic;font-size:22px;color:var(--w);text-decoration:none;}
+.logo-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pl);margin-left:2px;vertical-align:middle;margin-bottom:5px;}
+.nav-btn{padding:9px 20px;background:var(--p);border:none;border-radius:12px;color:var(--w);font-size:13px;font-weight:700;text-decoration:none;transition:background .15s;}
+.nav-btn:hover{background:var(--pl);}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(108,43,217,.2) 0%,transparent 60%);pointer-events:none;}
+
+.hero-kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pl);margin-bottom:20px;display:flex;align-items:center;gap:8px;justify-content:center;}
+.kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--g);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-h{font-size:clamp(32px,6.5vw,60px);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;}
+.hero-h .dim{color:var(--w);}
+.hero-h .bright{color:var(--w);}
+.hero-h .gold{color:var(--go);}
+
+.hero-sub{font-size:clamp(15px,2.5vw,18px);color:var(--w7);max-width:420px;line-height:1.65;margin:0 auto 40px;}
+.hero-sub strong{color:var(--w);}
+
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}
+.btn-p{padding:15px 36px;background:var(--p);border:none;border-radius:14px;color:var(--w);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 0 40px var(--pg);letter-spacing:.3px;transition:all .2s;}
+.btn-p:hover{background:var(--pl);transform:translateY(-2px);}
+.btn-g{padding:15px 24px;background:var(--w1);border:1px solid var(--b);border-radius:14px;color:var(--w7);font-size:15px;font-weight:600;text-decoration:none;transition:all .2s;}
+.btn-g:hover{background:rgba(255,255,255,.12);color:var(--w);}
+
+/* ── DEMO PHONE ── */
+.demo-wrap{position:relative;width:100%;max-width:340px;}
+
+/* blur overlay covers everything EXCEPT bundles */
+.demo-blur{transition:filter .35s ease,opacity .35s ease;}
+.demo-active .demo-blur{filter:blur(5px);opacity:.2;pointer-events:none;}
+
+.demo-phone{background:var(--d3);border:1.5px solid rgba(108,43,217,.35);border-radius:36px;overflow:hidden;box-shadow:0 0 80px rgba(108,43,217,.2),0 40px 80px rgba(0,0,0,.7);}
+
+/* header */
+.dp-header{background:var(--d2);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--b);}
+.dp-brand{font-family:'Georgia',serif;font-style:italic;font-size:20px;}
+.dp-brand-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--pl);margin-left:2px;vertical-align:middle;margin-bottom:3px;}
+
+/* THE TOGGLE */
+.dp-toggle-row{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;}
+.dp-toggle-lbl{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--w4);transition:color .25s;}
+.dp-toggle-lbl.active{color:var(--go);}
+.dp-toggle-track{width:44px;height:24px;border-radius:12px;background:var(--d5);border:1px solid var(--b);position:relative;transition:background .25s,border-color .25s;flex-shrink:0;}
+.dp-toggle-track.on{background:linear-gradient(90deg,#b87010,#F5A623);border-color:#F5A623;}
+.dp-toggle-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.dp-toggle-track.on .dp-toggle-thumb{transform:translateX(20px);}
+
+/* wallet */
+.dp-wallet{padding:14px 18px 8px;}
+.dp-w-lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--w4);margin-bottom:3px;font-weight:600;}
+.dp-w-bal{font-size:30px;font-weight:900;letter-spacing:-1.5px;}
+.dp-w-cur{font-size:16px;color:var(--w4);vertical-align:super;font-weight:700;}
+
+/* subsidy bar */
+.dp-bar-wrap{margin:6px 16px 4px;}
+.dp-bar-lbl{font-size:8px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--go);margin-bottom:4px;}
+.dp-bar-track{position:relative;height:8px;background:var(--d4);border-radius:99px;border:1px solid var(--go);overflow:visible;}
+.dp-bar-fill{height:100%;width:65%;border-radius:99px;background:linear-gradient(90deg,#b87010,#F5A623);}
+.dp-bar-ball{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#b87010,#F5A623);border:1.5px solid var(--go);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#000;box-shadow:0 0 7px var(--go);}
+
+/* network tabs */
+.dp-mkt-lbl{padding:10px 18px 5px;font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--w4);}
+.dp-tabs{display:flex;gap:5px;padding:0 14px 8px;}
+.dp-tab{padding:5px 10px;border-radius:20px;font-size:9px;font-weight:600;background:var(--d4);border:1px solid var(--b);color:var(--w4);}
+.dp-tab.on{background:var(--p);border-color:var(--p);color:var(--w);}
+
+/* BUNDLE CARDS — the spotlight */
+.dp-bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 16px;position:relative;z-index:10;}
+.dp-bundle{background:var(--d4);border:1px solid var(--b);border-radius:12px;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative;}
+.dp-bundle.gp{border-color:rgba(245,166,35,.5);background:rgba(245,166,35,.05);}
+.dp-bundle.gp::after{content:'';position:absolute;inset:-1px;border-radius:12px;box-shadow:0 0 14px rgba(245,166,35,.25);pointer-events:none;}
+.db-val{font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--w4);margin-top:10px;}
+.db-sz{font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1;}
+.db-unit{font-size:9px;color:var(--w7);}
+.db-dur{font-size:8px;color:var(--w4);margin-top:1px;}
+.db-was{font-size:9px;color:var(--w4);text-decoration:line-through;margin-top:5px;min-height:12px;}
+.db-price{font-size:14px;font-weight:800;margin:2px 0 10px;color:var(--w);transition:color .2s;}
+.db-price.subsidi{color:var(--g);}
+/* counting animation */
+.db-price.counting{color:var(--go)!important;}
+/* final landed premium price */
+.db-price.prem-final{color:var(--go)!important;animation:premGlow 1.2s ease-in-out infinite;}
+@keyframes premGlow{0%,100%{text-shadow:0 0 8px rgba(245,166,35,.4)}50%{text-shadow:0 0 24px rgba(245,166,35,1),0 0 40px rgba(245,166,35,.5)}}
+.db-btn{width:100%;padding:7px;font-size:8px;font-weight:800;color:var(--w);text-align:center;letter-spacing:.8px;text-transform:uppercase;background:var(--p);}
+.db-btn.gld{background:linear-gradient(90deg,#b87010,#F5A623);color:#000;}
+.db-btn.prem-btn{background:linear-gradient(90deg,var(--pd),var(--p));color:var(--w);}
+
+/* toggle hint */
+.toggle-hint{font-size:12px;color:var(--w4);margin-top:14px;letter-spacing:.3px;transition:opacity .3s;}
+.toggle-hint.hide{opacity:0;}
+
+/* after-demo reveal */
+.prem-reveal{margin-top:20px;padding:18px 20px;background:var(--d3);border:1px solid rgba(245,166,35,.25);border-radius:16px;max-width:340px;text-align:center;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;}
+.prem-reveal.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+.pr-hl{font-size:22px;font-weight:900;letter-spacing:-1px;color:var(--go);margin-bottom:4px;}
+.pr-sub{font-size:13px;color:var(--w7);line-height:1.6;margin-bottom:16px;}
+.pr-btn{display:block;padding:13px;background:linear-gradient(90deg,#b87010,#F5A623);border-radius:12px;font-size:14px;font-weight:800;color:#000;text-decoration:none;letter-spacing:.3px;}
+
+/* ── TRUST ── */
+.trust{padding:28px 24px;background:var(--d2);border-top:1px solid var(--b);border-bottom:1px solid var(--b);}
+.trust-inner{max-width:860px;margin:0 auto;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--w7);}
+.ti strong{color:var(--w);}
+.ti svg{color:var(--pl);flex-shrink:0;}
+
+/* ── GENERIC SECTIONS ── */
+.sec{padding:90px 24px;max-width:1060px;margin:0 auto;}
+.sec-alt{background:var(--d2);}
+.ey{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pl);margin-bottom:12px;}
+.sh{font-size:clamp(28px,4.5vw,48px);font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:12px;}
+.ss{font-size:15px;color:var(--w7);line-height:1.7;max-width:480px;}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:48px;background:var(--b);border-radius:22px;overflow:hidden;border:1px solid var(--b);}
+@media(max-width:700px){.steps{grid-template-columns:1fr;}}
+.step{padding:32px 26px;background:var(--d3);}
+.step-ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.step-ico.pu{background:var(--ps);border:1px solid rgba(108,43,217,.25);}
+.step-ico.gr{background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.2);}
+.step-ico.go{background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);}
+.step-n{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--pl);margin-bottom:12px;}
+.step-t{font-size:16px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px;}
+.step-d{font-size:13px;color:var(--w7);line-height:1.65;}
+.step-d strong{color:var(--w);}
+
+/* two-col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+@media(max-width:820px){
+  .two{grid-template-columns:1fr;gap:40px;}
+  .two-img-first>*:first-child{order:2;}
+  .two-img-first>*:last-child{order:1;}
+}
+
+/* card photo */
+.card-wrap{position:relative;}
+.card-wrap img{width:100%;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.65),0 0 80px rgba(108,43,217,.16);display:block;}
+.card-aura{position:absolute;inset:-16px;background:radial-gradient(ellipse at center,rgba(108,43,217,.12) 0%,transparent 65%);pointer-events:none;}
+.cp-list{display:flex;flex-direction:column;gap:22px;margin-top:32px;}
+.cp{display:flex;gap:14px;align-items:flex-start;}
+.cp-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cp-ico.pu{background:var(--ps);border:1px solid rgba(108,43,217,.25);}
+.cp-ico.go{background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);}
+.cp-ico.gr{background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.2);}
+.cp-t{font-size:14px;font-weight:700;margin-bottom:2px;}
+.cp-d{font-size:13px;color:var(--w7);line-height:1.6;}
+
+/* golden demo */
+.gp-demo{background:var(--d3);border:1px solid rgba(245,166,35,.2);border-radius:22px;padding:26px 22px;}
+.gd-lbl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--go);margin-bottom:6px;}
+.gd-track{position:relative;height:10px;background:var(--d4);border-radius:99px;border:1px solid rgba(245,166,35,.4);margin-bottom:5px;overflow:visible;}
+.gd-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#b87010,#F5A623);transition:width 1.4s ease;}
+.gd-ball{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#b87010,#F5A623);border:2px solid var(--go);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#000;box-shadow:0 0 8px var(--go);}
+.gd-sub{font-size:10px;color:#aaa;text-align:right;margin-bottom:18px;height:12px;line-height:12px;white-space:nowrap;overflow:hidden;}
+.gplan{background:var(--d4);border:1px solid rgba(245,166,35,.3);border-radius:14px;padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.gp-sz{font-size:20px;font-weight:900;letter-spacing:-1px;}
+.gp-net{font-size:9px;color:var(--w4);text-transform:uppercase;letter-spacing:.8px;margin-top:1px;}
+.gp-tag{display:inline-block;margin-top:4px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);border-radius:5px;padding:2px 7px;font-size:8px;font-weight:700;color:var(--go);letter-spacing:.5px;}
+.gp-price{font-size:18px;font-weight:900;color:var(--go);}
+.gp-was{font-size:9px;color:var(--w4);text-decoration:line-through;text-align:right;margin-top:2px;}
+.gd-note{font-size:11px;color:var(--w4);margin-top:14px;line-height:1.6;}
+
+/* reward tiers */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tier{border-radius:16px;padding:18px 14px;border:1px solid var(--b);background:var(--d3);text-align:center;}
+.tier.on{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.05);}
+.tier.off{opacity:.3;}
+.tier-amt{font-size:22px;font-weight:900;color:var(--go);}
+.tier-lbl{font-size:9px;color:var(--w4);margin-top:2px;letter-spacing:.8px;text-transform:uppercase;}
+.tier-req{font-size:10px;margin-top:5px;color:var(--w4);}
+.tier-req.met{color:var(--g);}
+
+/* premium section */
+.prem-card{background:var(--d3);border:1px solid rgba(245,166,35,.2);border-radius:26px;padding:48px 40px;max-width:580px;margin:48px auto 0;position:relative;overflow:hidden;}
+@media(max-width:600px){.prem-card{padding:32px 22px;}}
+.prem-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,166,35,.04) 0%,transparent 55%);pointer-events:none;}
+.prem-price{font-size:52px;font-weight:900;color:var(--go);letter-spacing:-2px;line-height:1;}
+.prem-per{font-size:14px;color:var(--w4);font-weight:500;margin-left:6px;}
+.prem-desc{font-size:15px;color:var(--w7);line-height:1.7;margin:12px 0 28px;}
+.perks{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.perk{display:flex;gap:12px;align-items:center;}
+.pk{width:19px;height:19px;border-radius:50%;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.perk-t{font-size:13px;color:var(--w7);}
+.perk-t strong{color:var(--w);}
+
+/* faq */
+.faq-list{margin-top:44px;display:flex;flex-direction:column;gap:7px;}
+.fi{background:var(--d2);border:1px solid var(--b);border-radius:15px;overflow:hidden;}
+.fq{padding:18px 20px;font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;user-select:none;transition:background .15s;}
+.fq:hover{background:var(--d3);}
+.fc{flex-shrink:0;color:var(--w4);transition:transform .2s;}
+.fa{max-height:0;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1);}
+.fa-i{padding:0 20px 18px;font-size:13px;color:var(--w7);line-height:1.75;border-top:1px solid var(--b);}
+.fi.open .fc{transform:rotate(180deg);}
+.fi.open .fa{max-height:200px;}
+
+/* cta */
+.cta{padding:110px 24px;text-align:center;position:relative;overflow:hidden;}
+.cta-glow{position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(108,43,217,.16) 0%,transparent 60%);pointer-events:none;}
+.cta-h{font-size:clamp(36px,7vw,68px);font-weight:900;letter-spacing:-2.5px;line-height:1.0;margin-bottom:14px;}
+.cta-s{font-size:17px;color:var(--w7);margin-bottom:40px;}
+.cta-note{font-size:11px;color:var(--w4);margin-top:14px;letter-spacing:.3px;}
+
+/* footer */
+footer{background:var(--d2);border-top:1px solid var(--b);padding:40px 24px;text-align:center;}
+.ft-logo{font-family:'Georgia',serif;font-style:italic;font-size:20px;margin-bottom:6px;}
+.ft-tag{font-size:10px;color:var(--w4);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;}
+.ft-links{display:flex;gap:22px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;}
+.ft-links a{font-size:12px;color:var(--w4);text-decoration:none;transition:color .15s;}
+.ft-links a:hover{color:var(--w);}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.15);}
+
+/* scroll anim */
+.fu{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.fu.v{opacity:1;transform:translateY(0);}
+.fu.d1{transition-delay:.1s;}.fu.d2{transition-delay:.2s;}.fu.d3{transition-delay:.3s;}
+@media(prefers-reduced-motion:reduce){.fu{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">subsidi<span class="logo-dot"></span></a>
+  <a href="https://subsidi-1.vercel.app" class="nav-btn">Open App</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-kicker fu"><span class="kicker-dot"></span> Data membership · Nigeria</div>
+
+  <h1 class="hero-h fu">
+    <div class="dim">Data is cheaper here.</div>
+    <div class="bright">1GB for <span class="gold">₦90</span>.</div>
+  </h1>
+
+  <p class="hero-sub fu">Buy data at prices nobody else offers. Activate <strong>Premium</strong> and every plan — including Golden Plans — drops by 60% instantly, on all 4 networks.</p>
+
+  <div class="hero-ctas fu">
+    <a href="https://subsidi-1.vercel.app" class="btn-p">Get Started</a>
+    <a href="#how" class="btn-g">How it works</a>
+  </div>
+
+  <!-- DEMO -->
+  <div class="demo-wrap fu d1" id="demo-wrap">
+
+    <!-- everything that blurs -->
+    <div class="demo-phone" id="demo-phone">
+
+      <div class="dp-header">
+        <span class="dp-brand demo-blur">subsidi<span class="dp-brand-dot"></span></span>
+        <div class="dp-toggle-row" id="toggle-row">
+          <span class="dp-toggle-lbl" id="tog-lbl">Premium</span>
+          <div class="dp-toggle-track" id="tog-track">
+            <div class="dp-toggle-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-blur">
+        <div class="dp-wallet">
+          <div class="dp-w-lbl">Wallet Balance</div>
+          <div class="dp-w-bal"><span class="dp-w-cur">₦</span>4,200</div>
+        </div>
+        <div class="dp-bar-wrap">
+          <div class="dp-bar-lbl">Buy Golden Plans to Refill Discounts!</div>
+          <div class="dp-bar-track">
+            <div class="dp-bar-fill"></div>
+            <div class="dp-bar-ball">3</div>
+          </div>
+        </div>
+        <div class="dp-mkt-lbl">Data Market · MTN</div>
+        <div class="dp-tabs">
+          <div class="dp-tab">Daily</div>
+          <div class="dp-tab on">Weekly</div>
+          <div class="dp-tab">Monthly</div>
+        </div>
+      </div>
+
+      <!-- SPOTLIGHT — never blurs -->
+      <div class="dp-bundles" id="dp-bundles">
+        <div class="dp-bundle">
+          <div class="db-val">MTN</div>
+          <div class="db-sz">1<span class="db-unit">GB</span></div>
+          <div class="db-dur">30 days</div>
+          <div class="db-was">₦350</div>
+          <div class="db-price subsidi" id="p0" data-base="350" data-subsidi="230">₦230</div>
+          <div class="db-btn" id="btn0">Best Price</div>
+        </div>
+        <div class="dp-bundle gp">
+          <div class="db-val">MTN</div>
+          <div class="db-sz">5<span class="db-unit">GB</span></div>
+          <div class="db-dur">30 days</div>
+          <div class="db-was">₦1,800</div>
+          <div class="db-price" id="p1" data-base="1800" data-subsidi="1100" style="color:var(--go)">₦1,100</div>
+          <div class="db-btn gld" id="btn1">Golden Plan</div>
+        </div>
+        <div class="dp-bundle">
+          <div class="db-val">MTN</div>
+          <div class="db-sz">2<span class="db-unit">GB</span></div>
+          <div class="db-dur">30 days</div>
+          <div class="db-was">₦700</div>
+          <div class="db-price subsidi" id="p2" data-base="700" data-subsidi="540">₦540</div>
+          <div class="db-btn" id="btn2">Best Price</div>
+        </div>
+      </div>
+
+    </div><!-- /demo-phone -->
+
+    <p class="toggle-hint" id="toggle-hint">↑ Watch what Premium does to prices</p>
+
+
+
+  </div><!-- /demo-wrap -->
+
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="sec-alt" id="how">
+  <div class="sec">
+    <div class="ey fu">How it works</div>
+    <h2 class="sh fu">Three steps.<br>Cheaper data every time.</h2>
+    <div class="steps">
+      <div class="step fu">
+        <div class="step-ico pu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8B4FE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="step-n">01</div>
+        <div class="step-t">Get your card</div>
+        <p class="step-d">Your physical Subsidi card activates your account and unlocks the Reward Pool. <strong>₦3,800, delivered to you.</strong></p>
+      </div>
+      <div class="step fu d1">
+        <div class="step-ico gr"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+        <div class="step-n">02</div>
+        <div class="step-t">Fund wallet, buy data</div>
+        <p class="step-d">Top up via card or bank transfer. Pick your network, pick a plan, enter your number. <strong>Data arrives instantly.</strong></p>
+      </div>
+      <div class="step fu d2">
+        <div class="step-ico go"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="step-n">03</div>
+        <div class="step-t">Buy Golden Plans to keep discounts alive</div>
+        <p class="step-d">Golden Plans refill your subsidy fund — the thing that keeps everyday plans below market price. Buy one and your next several purchases stay cheap.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD -->
+<div>
+  <div class="sec">
+    <div class="two two-img-first">
+      <div class="card-wrap fu">
+        <div class="card-aura"></div>
+        <img id="card-img" alt="Subsidi membership card">
+      </div>
+      <div class="fu d1">
+        <div class="ey">Your membership card</div>
+        <h2 class="sh">One card.<br>All access.</h2>
+        <div class="cp-list">
+          <div class="cp">
+            <div class="cp-ico pu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8B4FE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div><div class="cp-t">Your account credential</div><p class="cp-d">Tied to your phone number. Scan to log back in anytime.</p></div>
+          </div>
+          <div class="cp">
+            <div class="cp-ico go"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div><div class="cp-t">Reward Pool key</div><p class="cp-d">Scan it to collect daily rewards. No card, no payout.</p></div>
+          </div>
+          <div class="cp">
+            <div class="cp-ico gr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="cp-t">Delivered to you</div><p class="cp-d">Order in-app for ₦3,800. Ships anywhere in Nigeria.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GOLDEN PLANS -->
+<div class="sec-alt">
+  <div class="sec">
+    <div class="two">
+      <div class="fu">
+        <div class="ey">Golden Plans</div>
+        <h2 class="sh">Buy big once.<br>Save small forever.</h2>
+        <p class="ss">Golden Plans (₦1,100+) fill your subsidy fund. That fund makes every small daily plan cheaper. Run it dry — prices go normal. Refill it — discounts return.</p>
+      </div>
+      <div class="fu d1">
+        <div class="gp-demo">
+          <div class="gd-lbl">Your subsidy fund</div>
+          <div class="gd-track">
+            <div class="gd-fill" id="gfill" style="width:65%"></div>
+            <div class="gd-ball" id="gball">3</div>
+          </div>
+          <div class="gd-sub" id="gsub">3 discounted purchases left</div>
+          <div class="gplan">
+            <div><div class="gp-sz">5GB</div><div class="gp-net">MTN · 30 days</div><span class="gp-tag">Golden Plan</span></div>
+            <div style="text-align:right"><div class="gp-price">₦1,100</div><div class="gp-was">₦1,800</div></div>
+          </div>
+          <div class="gplan">
+            <div><div class="gp-sz">10GB</div><div class="gp-net">Airtel · 30 days</div><span class="gp-tag">Golden Plan</span></div>
+            <div style="text-align:right"><div class="gp-price">₦2,000</div><div class="gp-was">₦3,200</div></div>
+          </div>
+          <div class="gd-note">Buying either refills your fund — next purchases become cheap again.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REWARD POOL -->
+<div>
+  <div class="sec">
+    <div class="two two-img-first">
+      <div class="fu">
+        <div class="tiers">
+          <div class="tier on"><div class="tier-amt">₦100</div><div class="tier-lbl">Tier 1</div><div class="tier-req met">✓ 3 purchases</div></div>
+          <div class="tier on"><div class="tier-amt">₦200</div><div class="tier-lbl">Tier 2</div><div class="tier-req met">✓ 6 purchases</div></div>
+          <div class="tier off"><div class="tier-amt">₦500</div><div class="tier-lbl">Tier 3</div><div class="tier-req">9 purchases</div></div>
+          <div class="tier off"><div class="tier-amt">₦1,000</div><div class="tier-lbl">Tier 4</div><div class="tier-req">12 purchases</div></div>
+        </div>
+        <div style="margin-top:12px;padding:14px 16px;background:var(--d2);border:1px solid var(--b);border-radius:13px;font-size:12px;color:var(--w7);line-height:1.7;">Scan your Subsidi card to collect. Money goes straight to your wallet.</div>
+      </div>
+      <div class="fu d1">
+        <div class="ey">Reward Pool</div>
+        <h2 class="sh">Buy data.<br>Get paid back.</h2>
+        <p class="ss" style="margin-bottom:24px;">Make 3 purchases a week, unlock your first reward tier. Keep buying, climb higher. Up to <strong style="color:var(--go)">₦1,000/day</strong> straight to your wallet.</p>
+        <div class="cp-list">
+          <div class="cp">
+            <div class="cp-ico pu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8B4FE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div><div class="cp-t">3 purchases = Tier 1 unlocked</div><p class="cp-d">Every 3 purchases per week moves you up a tier.</p></div>
+          </div>
+          <div class="cp">
+            <div class="cp-ico go"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div><div class="cp-t">Scan card to collect</div><p class="cp-d">Tap your tier, scan your card, money lands in your wallet instantly.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PREMIUM DEEP DIVE -->
+<div class="sec-alt">
+  <div class="sec" style="text-align:center;">
+    <div class="ey fu">Premium</div>
+    <h2 class="sh fu">60% off.<br>Just like that.</h2>
+    <p class="ss fu" style="margin:0 auto 0;">You saw it happen above. That's what Premium does — every time, on every plan.</p>
+    <style>.prem-tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:48px auto 0;}@media(max-width:600px){.prem-tiers{grid-template-columns:1fr;}}</style>
+    <div class="prem-tiers">
+
+      <!-- Standard Yearly -->
+      <div class="prem-card fu" style="margin:0;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span style="font-size:11px;font-weight:700;color:var(--go);letter-spacing:.5px;text-transform:uppercase;">Standard</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px;">
+          <div class="prem-price" style="font-size:40px;">₦8,000</div><span class="prem-per">/ year</span>
+        </div>
+        <p class="prem-desc" style="font-size:13px;">Full year of 60% off. One payment, 365 days of cheap data.</p>
+        <div class="perks">
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>60% off</strong> every plan on all 4 networks</div></div>
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>Stacks with subsidy fund</strong> for extra price drops</div></div>
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>72-hour cooldown</strong> between premium purchases</div></div>
+          <div class="perk" style="opacity:.45;"><div class="pk" style="border-color:rgba(255,255,255,.1);background:none;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="perk-t" style="color:var(--w4);">Physical card <span style="font-size:11px;">(not included)</span></div></div>
+        </div>
+      </div>
+
+      <!-- Yearly -->
+      <div class="prem-card fu d1" style="margin:0;border-color:rgba(245,166,35,.45);box-shadow:0 0 40px rgba(245,166,35,.08);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span style="font-size:11px;font-weight:700;color:var(--go);letter-spacing:.5px;text-transform:uppercase;">Pro</span>
+          </div>
+          <span style="font-size:9px;font-weight:800;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.35);border-radius:6px;padding:3px 8px;color:var(--go);letter-spacing:.5px;text-transform:uppercase;">Best Value</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:2px;">
+          <div class="prem-price" style="font-size:40px;">₦20,000</div><span class="prem-per">/ year</span>
+        </div>
+        <div style="font-size:11px;color:var(--g);margin-bottom:8px;font-weight:600;">Best value — full year + membership card + faster cooldown</div>
+        <p class="prem-desc" style="font-size:13px;">One payment, full year of 60% off — plus your membership card shipped to you.</p>
+        <div class="perks">
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>60% off</strong> every plan on all 4 networks</div></div>
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>Stacks with subsidy fund</strong> for extra price drops</div></div>
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>24-hour cooldown</strong> — buy data more frequently</div></div>
+          <div class="perk"><div class="pk"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="perk-t"><strong>Free membership card</strong> delivered to you</div></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-glow"></div>
+  <h2 class="cta-h fu">Stop paying<br>full price.</h2>
+  <p class="cta-s fu">Get your card. Pay less for data, starting today.</p>
+  <div class="fu"><a href="https://subsidi-1.vercel.app" class="btn-p" style="font-size:16px;padding:17px 52px;">Open Subsidi</a></div>
+  <p class="cta-note fu">No app store · PWA · Any phone</p>
+</div>
+
+<!-- FAQ -->
+<div>
+  <div class="sec">
+    <div class="ey fu">FAQ</div>
+    <h2 class="sh fu">Quick answers.</h2>
+    <div class="faq-list">
+      <div class="fi fu"><div class="fq" onclick="faq(this)">What exactly is Subsidi?<svg class="fc" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa"><div class="fa-i">A data membership app that gets you below-market prices on MTN, Airtel, Glo, and 9mobile. Activate with a physical card, then buy Golden Plans to keep cheap prices flowing.</div></div></div>
+      <div class="fi fu"><div class="fq" onclick="faq(this)">What does Premium actually do?<svg class="fc" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa"><div class="fa-i">It drops every plan in the Data Market by 60% — instantly, including Golden Plans. The app blurs everything except the bundle cards, then the prices count down live in front of you. Choose Standard at ₦8,000/year (72hr cooldown) or Pro at ₦20,000/year (24hr cooldown, includes your free membership card). Paid securely via Paystack.</div></div></div>
+      <div class="fi fu"><div class="fq" onclick="faq(this)">What's a Golden Plan?<svg class="fc" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa"><div class="fa-i">Any plan ₦1,100 and above. Buying one refills your subsidy fund — the thing that keeps smaller everyday plans cheaper than retail. Buy occasionally and your discounts keep running.</div></div></div>
+      <div class="fi fu"><div class="fq" onclick="faq(this)">Do I need to install an app?<svg class="fc" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa"><div class="fa-i">No. Subsidi is a PWA — it runs in your browser and can be added to your home screen. No app store needed, works on any phone.</div></div></div>
+      <div class="fi fu"><div class="fq" onclick="faq(this)">Is my money safe?<svg class="fc" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="fa"><div class="fa-i">Yes. Subsidi doesn't store your card details. All payments go through Paystack, a licensed and regulated Nigerian payment provider.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="ti fu">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      Works on <strong>&nbsp;any phone</strong>
+    </div>
+    <div class="ti fu d1">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <strong>Instant&nbsp;</strong> delivery
+    </div>
+    <div class="ti fu d2">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Payments via <strong>&nbsp;Paystack</strong>
+    </div>
+    <div class="ti fu d3">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l11 6 11-6"/><path d="M1 18l11-6 11 6"/></svg>
+      <strong>MTN · Airtel · Glo · 9mobile</strong>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-logo">subsidi<span class="logo-dot"></span></div>
+  <div class="ft-tag">Pay less for data.</div>
+  <div class="ft-links">
+    <a href="https://subsidi-1.vercel.app">Open App</a>
+    <a href="#how">How it works</a>
+    <a href="#">WhatsApp Support</a>
+  </div>
+  <div class="ft-copy">© 2025 Subsidi. All rights reserved.</div>
+</footer>
+
+<script>
+// ── inject card image ──
+document.getElementById('card-img').src = 'data:image/webp;base64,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';
+
+// ── scroll animations ──
+const obs = new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');obs.unobserve(el.target);}}),{threshold:.1});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+// ── FAQ ──
+function faq(el){const i=el.closest('.fi'),o=i.classList.contains('open');document.querySelectorAll('.fi.open').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open');}
+
+// ── PREMIUM DEMO (auto-loop, runs forever, no tap required) ──
+
+// Plan data: [subsidi price, retail price]
+const plans = [
+  { id:'p0', subsidi: 230, retail: 350, btn:'btn0', isGolden: false },
+  { id:'p1', subsidi: 1100, retail: 1800, btn:'btn1', isGolden: true },
+  { id:'p2', subsidi: 540, retail: 700, btn:'btn2', isGolden: false },
+];
+const dimTargets = plans; // premium now applies to ALL plans including Golden
+
+// Premium price = 40% of subsidi price, rounded to nearest ₦5
+// For cheap plans this stacks on top of the subsidy discount
+// For Golden Plans this is the first discount
+function premPrice(subsidi) {
+  return Math.max(50, Math.round((subsidi * 0.40) / 5) * 5);
+}
+
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// Animate db prices from their current state to the target state.
+// toPremium=true counts down to the discounted price, false counts back up.
+function animatePrices(toPremium, duration = 600) {
+  return new Promise(resolve => {
+    const targets = dimTargets.map(p => ({
+      el: document.getElementById(p.id),
+      from: toPremium ? p.subsidi : premPrice(p.subsidi),
+      to: toPremium ? premPrice(p.subsidi) : p.subsidi
+    }));
+    const start = performance.now();
+
+    targets.forEach(({el}) => {
+      el.classList.remove('subsidi', 'prem-final');
+      el.classList.add('counting');
+    });
+
+    function step(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      targets.forEach(({el, from, to}) => {
+        const val = Math.round(from + (to - from) * ease);
+        el.textContent = '₦' + val.toLocaleString();
+      });
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        targets.forEach(({el, to}) => {
+          el.textContent = '₦' + to.toLocaleString();
+          el.classList.remove('counting');
+          el.classList.add(toPremium ? 'prem-final' : 'subsidi');
+        });
+        resolve();
+      }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function setToggle(on) {
+  document.getElementById('tog-track').classList.toggle('on', on);
+  const lbl = document.getElementById('tog-lbl');
+  lbl.textContent = on ? 'Premium ON' : 'Premium';
+  lbl.classList.toggle('active', on);
+}
+
+function setButtons(on) {
+  plans.forEach(p => {
+    const btn = document.getElementById(p.btn);
+    if (!btn) return;
+    if (p.isGolden) {
+      btn.textContent = on ? '⚡ Premium' : 'Golden Plan';
+      // Keep gold styling — don't add prem-btn
+    } else {
+      btn.textContent = on ? '⚡ Premium' : 'Best Price';
+      btn.classList.toggle('prem-btn', on);
+    }
+  });
+}
+
+async function demoLoop() {
+  while (true) {
+    // — OFF, holding —
+    await wait(2400);
+
+    // — turn ON —
+    setToggle(true);
+    document.getElementById('demo-phone').classList.add('demo-active'); // toggle stays sharp, rest blurs
+    await wait(250);
+    await animatePrices(true);
+    setButtons(true);
+    await wait(400);
+    document.getElementById('demo-phone').classList.remove('demo-active');
+
+    document.getElementById('demo-phone').classList.add('demo-active');
+    await wait(250);
+    await animatePrices(false);
+    setToggle(false);
+    setButtons(false);
+    await wait(400);
+    document.getElementById('demo-phone').classList.remove('demo-active');
+  }
+}
+
+demoLoop();
+
+// ── Subsidy bar animation (Golden Plans section) ──
+const barStates = [
+  {w:'65%',n:3,t:'3 discounted purchases left',r:false},
+  {w:'35%',n:2,t:'2 discounted purchases left',r:false},
+  {w:'8%', n:0,t:'Fund empty — buy a Golden Plan!',r:true},
+  {w:'100%',n:5,t:'Fund refilled — discounts active!',r:false},
+];
+let si = 0;
+function animBar() {
+  si = (si+1) % barStates.length;
+  const s = barStates[si];
+  const gr = s.r ? 'linear-gradient(90deg,#8b0000,#ff3b30)' : 'linear-gradient(90deg,#b87010,#F5A623)';
+  const f = document.getElementById('gfill');
+  const b = document.getElementById('gball');
+  const sub = document.getElementById('gsub');
+  if(f){f.style.width=s.w;f.style.background=gr;}
+  if(b) b.textContent=s.n;
+  if(sub) sub.textContent=s.t;
+}
+setInterval(animBar, 2500);
+</script>
+</body>
+</html>
